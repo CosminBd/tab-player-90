@@ -1,0 +1,171 @@
+<!doctype html><html lang="ro"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Guitar TAB • Player</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#172622;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1020px;margin:auto;padding:28px 24px}header,.row,.pair,nav,.barhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.barhead,nav{justify-content:space-between}h1{font-size:clamp(28px,4.6vw,46px);letter-spacing:-.05em;line-height:1.04;margin:6px 0 16px}.small{font-size:12px;letter-spacing:1.8px;font-weight:750;color:#006658;text-transform:uppercase}aside{font-size:14px;color:#51665e;line-height:1.6}aside b{color:#172622}.panel{background:#123d35;color:white;border-radius:20px;padding:18px 22px;margin:8px 0 20px;font-size:14px}.row{gap:12px}.row+.row{margin-top:13px}.row label{display:flex;gap:7px;align-items:center}button,select{cursor:pointer;font:inherit;font-weight:600;background:white;color:#193e35;border:1px solid #d6dfd8;border-radius:10px;min-height:40px;padding:7px 13px}button:hover,select:hover{border-color:#14ac92}button:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #f3854c}#play{background:#b4f7bd;border:0;min-width:96px}#pos{flex:1;min-width:88px;accent-color:#b4f7bd;cursor:pointer}.panel select{background:#245349;color:white;border-color:#487369}#timer,.time{font-variant-numeric:tabular-nums}#timer{font-size:14px}.pair{gap:4px}nav button[aria-pressed=true]{background:#11594d;color:white}nav{font-size:14px}.card{background:white;border:1px solid #dde4de;border-radius:18px;overflow:hidden;padding:15px 20px 10px;margin:12px 0}.card:first-child{border:2px solid #12806c;padding:14px 19px 9px}.card:last-child:not(:first-child){color:#435a51}.barhead{font-size:15px;gap:4px}.barhead strong{font-size:18px;letter-spacing:-.4px}.time{font-size:13px;color:#557469}.ch{color:#026859;font-weight:700}.staff svg{display:block;width:100%;height:auto}.foot{font-size:14px;color:#4f625c;margin:0 0 4px}#bars{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}#bars button{font-size:13px;min-height:31px;padding:4px 11px}#bars .sel{background:#c9ebda;border-color:#008b74}details{margin:14px 0 0;padding:13px 15px;border-top:1px solid #c9d6cb;color:#41584d;font-size:14px}summary{cursor:pointer;font-weight:700}p{margin:8px 0}.warn{color:#a63d22}.break{flex:1}#error{background:#fee1ce}#error:empty{display:none}
+@media(max-width:680px){main{padding:14px 10px}h1{margin-bottom:4px}header{gap:4px}aside br{display:none}aside{font-size:13px}aside b{margin-right:8px}.panel{padding:12px;margin:12px 0}.row,.pair{gap:5px}.row+.row{margin-top:9px}.row label{gap:4px;font-size:12px}button,select{padding:6px 8px;min-height:36px;font-size:13px}.card,.card:first-child{padding:10px 7px}.barhead strong{font-size:15px}.barhead,.foot,.time{font-size:12px}nav{gap:6px}#play{min-width:69px}.label{display:none}.staff{margin:5px 0}#timer{font-size:12px}#bars button{padding:4px 8px}.break{display:none}}
+.sources button{background:#245349;color:white;border:1px solid #487369}.sources button[aria-pressed=true]{background:#b4f7bd;color:#113e35}.sources{gap:6px}.sources span{margin-right:5px;font-weight:650} @media(max-width:680px){.sources button{font-size:12px;padding:5px 7px}.sources span{display:none}.sources{gap:4px}}
+
+#loading{max-width:520px;margin:12vh auto;padding:32px}progress{width:100%;accent-color:#12806c}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0;font-size:14px}
+.tools a{color:#006658;font-weight:650;text-decoration:none;padding:7px 10px}
+#copyMsg{color:#006658}.tools input{width:100%;padding:8px}
+@media(max-width:680px){.panel{padding:10px}.panel select{max-width:100%;font-size:13px}.barhead{gap:7px}.sources button{flex:auto}.row label{min-width:0}nav{gap:5px}}
+</style>
+<section id="loading"><span class="small">Guitar TAB</span><h2 id="status">Se încarcă playerul…</h2><progress aria-label="Încărcare"></progress><p id="help">Pregătim cele patru piste audio și partitura.</p><button hidden id="again" onclick="location.reload()">Reîncearcă</button></section><main hidden><header><div><div class="small"><span id="artist"></span> &nbsp; / &nbsp; Guitar TAB</div><h1></h1></div><aside><b>90 BPM &nbsp; • &nbsp; 4/4 &nbsp; • &nbsp; Fără capo</b><br> E A D G B e &nbsp; · &nbsp; Acordaj standard</aside></header>
+<audio id="song" preload="auto"></audio>
+<audio id="comp" preload="auto"></audio>
+<audio id="duo" preload="auto"></audio>
+<audio id="orig" preload="auto"></audio>
+<div class="panel">
+<div class="row sources" role="group" aria-label="Pistă audio"><span>Ascultă</span><button aria-pressed="true" data-take="song">Melodie</button><button aria-pressed="false" data-take="comp">Ritm</button><button aria-pressed="false" data-take="duo">Duo</button><button aria-pressed="false" data-take="orig">Original</button></div>
+<div class="row"><button id="play">▶ Redă</button><input id="pos" type="range" min="0" max="167.93" step=".001" value="0" aria-label="Poziție în piesă"><span id="timer">0:00 / 2:47</span></div>
+<div class="row">
+<select id="section" aria-label="Secțiune"></select>
+<div class="break"></div>
+<label><span class="label">Viteză</span><select id="speed" aria-label="Viteză"><option value=".5">50%</option><option value=".65">65%</option><option value=".75">75%</option><option value=".85">85%</option><option value="1" selected>100%</option></select></label>
+<label><span class="label">Repetă</span><select id="loop" aria-label="Repetă"><option value="off">Fără buclă</option><option value="bar">Măsura</option><option value="part">Secțiunea</option></select></label>
+</div></div><div id="error" role="alert"></div>
+<nav><div class="pair"><b class="label">Tabulatură &nbsp;</b><button id="mel" aria-pressed="true">Melodie</button><button id="rhy" aria-pressed="false">Acompaniament</button></div><div class="pair"><button id="prev" aria-label="Măsura precedentă">←</button><span id="count"></span><button id="next" aria-label="Măsura următoare">→</button></div></nav>
+<div id="bars"></div>
+<div id="music"></div>
+<div class="tools"><button id="copy">Copiază linkul</button><a id="pdf" target="_blank" rel="noopener" download="Tabulatura.pdf">Descarcă PDF</a><span id="copyMsg" role="status"></span><input aria-label="Link complet" hidden readonly id="url"></div><details><summary>Cum citești tabulatura</summary>
+<p>Sus este coarda Mi subțire. Cifrele arată tastele. Cântă simultan cifrele aliniate vertical. Fiecare timp are opt subdiviziuni egale. Semnul + marchează jumătatea timpului.</p>
+<p><b>h</b> hammer-on &nbsp; · &nbsp; <b>p</b> pull-off &nbsp; · &nbsp; <b>/</b> slide în sus &nbsp; · &nbsp; <b>↑</b> bend ușor &nbsp; · &nbsp; <b>~</b> vibrato &nbsp; · &nbsp; <b>·</b> notă scurtă &nbsp; · &nbsp; <b>x</b> corzi înfundate &nbsp; · &nbsp; <b class="warn">?</b> notă incertă</p>
+<p><b>Melodie</b> și <b>Ritm</b> redau separat fiecare chitară. <b>Duo</b> le redă împreună. <b>Original</b> redă MP3-ul tău la același reper. Sub player poți alege ce tabulatură urmărești. Melodia urmărește tema instrumentală și, în strofe și refrene, o versiune simplificată a vocii. La acompaniament cântă cvintele scurt. Oprește sunetul relaxând degetele mâinii stângi.</p>
+<p>Redarea folosește mostre de chitară electrică și acustică. Se aud și notele marcate cu semnul întrebării. Durata, intensitatea și tehnicile sunt interpretate. Transcriere după mixul stereo. Pozițiile, ornamentele și ritmul de chitară sunt interpretări. Încearcă pasajele rapide la 50% cu repetarea măsurii activată.</p></details>
+</main><script>
+(async function openPlayer(){
+ const el=id=>document.getElementById(id);
+ function warn(t,msg){el('status').textContent=t;el('help').textContent=msg;document.querySelector('progress').hidden=true}
+ const hash=location.hash.slice(1);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(hash))return warn('Ai nevoie de linkul complet.','Deschide linkul primit, inclusiv partea care începe cu #.');
+ if(!window.crypto?.subtle)return warn('Deschide linkul în Safari sau Chrome.','Acest browser nu poate încărca fișierele protejate.');
+ try{
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(hash.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const r=await fetch('./player.bin',{referrerPolicy:'no-referrer'});
+ if(!r.ok)throw Error('download');
+ const buf=new Uint8Array(await r.arrayBuffer());
+ const unpacked=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
+ let cursor=4+new DataView(unpacked).getUint32(0);
+ const m=JSON.parse(new TextDecoder().decode(new Uint8Array(unpacked,4,cursor-4)));
+ document.title=m.title;el('artist').textContent=m.artist;document.querySelector('h1').textContent=m.name;
+ ['song','comp','duo','orig','pdf'].forEach((id,j)=>{
+ const object=URL.createObjectURL(new Blob([new Uint8Array(unpacked,cursor,m.sizes[j])],{type:j===4?'application/pdf':'audio/mpeg'}));
+ if(j===4)el(id).href=object;else el(id).src=object;
+ cursor+=m.sizes[j]
+ });
+ el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(location.href);el('copyMsg').textContent='Link copiat'}
+ catch{const box=el('url');box.value=location.href;box.hidden=false;box.select();el('copyMsg').textContent='Copiază linkul selectat.'}
+ };
+ start(m.bars);
+ el('loading').hidden=true;document.querySelector('main').hidden=false;
+ }catch(e){
+ warn('Nu am putut deschide playerul.','Verifică dacă ai copiat tot linkul și dacă ești conectat la internet.');el('again').hidden=false
+ }
+})();
+
+function start(data){
+const $=id=>document.getElementById(id),sec=$('section'),loop=$('loop'),pos=$('pos'),groups=data.filter(b=>b.part===1);
+let a=$('song');
+const levels={song:.76,comp:1,duo:.97,orig:.35};
+let index=0,mode='mel',bounds=null,narrow=window.innerWidth<680;
+for(let g of groups)sec.add(new Option(g.sec+'  ·  '+g.time.slice(0,-3),g.no-1));
+const dur=()=>a.duration>0&&isFinite(a.duration)?a.duration:167.93;
+const time=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function svg(b,lo,hi,now){
+ let left=32,dx=26,top=49,step=22,end=left+(hi-lo)*dx;
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(end+5)+' 177" role="img" aria-label="Tabulatură, măsura '+b.no+'">';
+ const text=(x,y,n,size=17,fill='#1d322d')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" font-weight="650" font-family="Arial,sans-serif" text-anchor="middle">'+n+'</text>';
+ const rect=(x,y,w,h,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
+ for(let k=lo;k<hi;k+=8){
+ let x=left+(k-lo)*dx;
+ if(k%16===0)out+=rect(x,36,8*dx,135,'#f1f6f2');
+ out+=text(x+dx/2,18,k/8+1,15,'#48675e')+text(x+4.5*dx,18,'+',13,'#607e74')+rect(x,top,1,110,'#758f85')}
+ out+=rect(end,top,1,110,'#758f85');
+ for(let s=0;s<6;s++)out+=text(13,top+step*s+5,'eBGDAE'[s],15,'#527068')+rect(left,top+step*s,end-left,1,'#93a9a2');
+ for(const [t,s,n,tech] of b[mode]){
+ if(t<lo||t>=hi)continue;
+ let x=left+dx*(t-lo+.5),y=top+s*step,w=n>9?23:16;
+ out+=rect(x-w/2,y-9,w,19,t%16<8?'#f1f6f2':'white')+text(x,y+6,n,18,tech==='?'?'#a64120':'#122e27');
+ if(tech)out+=text(x,y-11,tech,15,'#bb4525')}
+ if(now)out+='<rect class="cursor" data-offset="'+lo+'" x="32" y="24" width="26" height="147" rx="4" fill="#00b887" opacity=".23" visibility="hidden"/>';
+ return out+'</svg>'
+}
+function card(b,now){
+ let label=mode==='rhy'?'Ritm '+b.model:b.voice?'Voce adaptată':b.no===37?'Percuție':b.no===62?'Acord':'Temă';
+ let sheet=narrow?svg(b,0,16,now)+svg(b,16,32,now):svg(b,0,32,now);
+ return '<article class="card"><div class="barhead"><strong>'+(now?'':'Urmează · ')+b.sec+' · '+b.no+'</strong><span class="time">'+b.time+'</span><span class="ch">'+label+' &nbsp; '+b.ch+'</span></div><div class="staff">'+sheet+'</div>'+(now&&b.note?'<p class="foot">'+b.note+'</p>':'')+'</article>'
+}
+function draw(){
+ let b=data[index],group=data.filter(u=>u.sec===b.sec);
+ sec.value=group[0].no-1;
+ $('count').textContent=(index+1)+' / 62';
+ $('prev').disabled=!index;$('next').disabled=index===61;
+ $('bars').innerHTML=group.map(u=>'<button data-idx="'+(u.no-1)+'" class="'+(u===b?'sel':'')+'">'+u.no+'</button>').join('');
+ let next=loop.value==='bar'?b:loop.value==='part'&&b===group.at(-1)?group[0]:data[index+1];
+ $('music').innerHTML=card(b,true)+(next&&next!==b?card(next,false):'');
+}
+function pin(){
+ let b=data[index],first=index+1-b.part,n=loop.value==='bar'?index:first;
+ let stop=loop.value==='bar'?data[n+1]:groups.find(u=>u.no-1>first);
+ bounds=loop.value==='off'?null:[data[n].t,stop?stop.t:dur()];
+}
+function go(t){
+ t=Math.max(0,Math.min(t,dur()));
+ index=Math.max(0,data.findLastIndex(u=>u.t<=t+.0001));pin();
+ if(bounds&&t<bounds[0])t=bounds[0];a.currentTime=t;draw();paint(t)
+}
+function jump(i){if(data[i])go(data[i].t)}
+function paint(t){
+ let i=Math.max(0,data.findLastIndex(u=>u.t<=t+.0001));
+ if(index!==i){index=i;draw()}
+ pos.value=t;$('timer').textContent=time(t)+' / '+time(dur());
+ let tick=Math.floor((t-data[i].t)*12+.0001);
+ for(let c of document.querySelectorAll('.cursor')){
+ let col=tick-Number(c.dataset.offset);
+ c.setAttribute('visibility',col>=0&&col<(narrow?16:32)?'visible':'hidden');c.setAttribute('x',32+26*col)}
+}
+function tick(){
+ if(!a.paused){
+ if(bounds&&a.currentTime>=bounds[1]-.006)a.currentTime=bounds[0];
+ paint(a.currentTime)}
+ requestAnimationFrame(tick)
+}
+function play(){let active=a;active.play().catch(()=>{if(active!==a)return;$('error').textContent='Redarea nu a pornit. Deschide fișierul local în Chrome sau Safari și apasă Redă.'})}
+$('play').onclick=()=>{if(a.paused){if(a.ended)go(bounds?bounds[0]:0);play()}else a.pause()};
+for(const name of Object.keys(levels)){
+ const track=$(name);track.volume=levels[name];
+ track.onplay=()=>{if(a===track){$('play').textContent='Ⅱ Pauză';$('error').textContent=''}};
+ track.onpause=()=>{if(a===track)$('play').textContent='▶ Redă'};
+ track.onended=()=>{if(a!==track)return;if(bounds){a.currentTime=bounds[0];play()}else paint(dur())};
+ track.onloadedmetadata=()=>{if(a===track){pos.max=dur();pin();paint(a.currentTime)}};
+ track.onseeked=()=>{if(a===track)paint(a.currentTime)};
+}
+function visual(m){
+ mode=m;for(let k of ['mel','rhy'])$(k).setAttribute('aria-pressed',String(k===m));
+ draw();paint(a.currentTime)
+}
+function change(name){
+ if(a!==$(name)){
+  const running=!a.paused,t=a.currentTime;
+  a.pause();a=$(name);a.preservesPitch=true;a.playbackRate=Number($('speed').value);
+  pos.max=dur();go(t);
+  if(running)play()
+ }
+ for(const btn of document.querySelectorAll('[data-take]'))btn.setAttribute('aria-pressed',String(btn.dataset.take===name));
+ if(name==='song'||name==='comp')visual(name==='song'?'mel':'rhy')
+}
+for(const btn of document.querySelectorAll('[data-take]'))btn.onclick=()=>change(btn.dataset.take);
+$('speed').onchange=e=>{a.preservesPitch=true;a.playbackRate=Number(e.target.value)};
+$('prev').onclick=()=>jump(index-1);$('next').onclick=()=>jump(index+1);
+$('bars').onclick=e=>{if(e.target.dataset.idx!==undefined)jump(+e.target.dataset.idx)};
+sec.onchange=()=>jump(+sec.value);
+loop.onchange=()=>{pin();if(bounds)go(bounds[0]);else{draw();paint(a.currentTime)}};
+pos.oninput=()=>go(+pos.value);
+for(let m of ['mel','rhy'])$(m).onclick=()=>{if(a.id==='song'||a.id==='comp')change(m==='mel'?'song':'comp');else visual(m)};
+window.onresize=()=>{if(narrow!==(innerWidth<680)){narrow=!narrow;draw();paint(a.currentTime)}};
+document.onkeydown=e=>{if(e.code==='Space'&&!['BUTTON','SELECT','INPUT'].includes(e.target.tagName)){e.preventDefault();$('play').click()}};
+draw();paint(0);tick()
+}
+</script></html>
